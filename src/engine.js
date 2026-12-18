@@ -47,19 +47,19 @@ const CARDS = {
 for (const k in CARDS) CARDS[k].id = k;
 
 const FIGHTERS = {
-  rafe:{id:'rafe',name:'Rafe Castellan',short:'Rafe',nick:'Lightning',style:'Striker',hp:34,
-    passive:'Strikes costing 2 or less deal +1 damage. Starts with 34 health.',
+  rafe:{id:'rafe',name:'Rafe Castellan',short:'Rafe',nick:'Lightning',style:'Striker',hp:41,
+    passive:'Strikes costing 2 or less deal +1 damage. Starts with 41 health.',
     deck:{overhand:1,bodykick:1,teep:1,uppercut:1,plumknee:1,dirtyboxing:1,separate:1,standup:1,upkick:1,guardelbows:1,jab:5,cross:3,lowkick:3,headkick:1,knee:2,elbow:2,clinch:1,single:1,sprawl:2,slip:3,block:2,counter:1,escape:1,scramble:1,wind:1,gnp:1},
     sig:{n:'Thunderclap Spin',t:'strike',c:4,d:10,pos:'S',react:['slip','counter'],x:'A spinning heel that shakes the arena. Block cannot stop it.'}},
-  bruno:{id:'bruno',name:'Bruno Kowal',short:'Bruno',nick:'The Bear',style:'Wrestler',hp:40,
-    passive:'Takedowns cost 1 less and deal +2. Ground & Pound deals +2. Starts with 40 health.',
+  bruno:{id:'bruno',name:'Bruno Kowal',short:'Bruno',nick:'The Bear',style:'Wrestler',hp:48,
+    passive:'Takedowns cost 1 less and deal +2. Ground & Pound deals +2. Starts with 48 health.',
     deck:{anklepick:1,trip:1,dirtyboxing:1,plumknee:1,hammerfist:1,groundelbow:2,mount:1,kimura:1,hipbump:1,standup:1,double:3,single:3,hiptoss:3,clinch:2,gnp:4,jab:1,rnc:2,armbar:1,sprawl:3,block:2,escape:3,scramble:1,wind:1},
     sig:{n:'Avalanche Suplex',t:'takedown',c:3,d:10,pos:'SC',react:[],x:'Lifts the opponent clean over his head. Cannot be sprawled.'}},
-  mika:{id:'mika',name:'Mika Aoyama',short:'Mika',nick:'Silk',style:'Grappler',hp:30,
+  mika:{id:'mika',name:'Mika Aoyama',short:'Mika',nick:'Silk',style:'Grappler',hp:36,
     passive:'Submissions cost 1 less.',
     deck:{pullguard:1,trip:1,separate:1,kimura:1,omoplata:1,closeguard:1,hipbump:1,guardelbows:1,upkick:1,mount:1,single:3,double:1,clinch:2,hiptoss:1,guillo:2,armbar:1,rnc:1,triangle:1,sweep:2,scramble:2,gnp:2,jab:3,cross:2,escape:3,sprawl:2,block:2},
     sig:{n:'Python Coil',t:'sub',c:3,d:5,pos:'TB',react:[],x:'Wraps up everything at once. Cannot be escaped on contact.'}},
-  cass:{id:'cass',name:'Cass Boone',short:'Cass',nick:'Ironjaw',style:'Balanced',hp:30,
+  cass:{id:'cass',name:'Cass Boone',short:'Cass',nick:'Ironjaw',style:'Balanced',hp:36,
     passive:'Stamina maxes at 11. Gains +1 Momentum each round.',
     deck:{overhand:1,teep:1,bodykick:1,trip:1,uppercut:1,hammerfist:1,groundelbow:1,omoplata:1,hipbump:1,separate:1,jab:2,cross:2,lowkick:1,knee:2,elbow:1,clinch:2,single:2,double:1,hiptoss:1,gnp:2,rnc:1,armbar:1,guillo:1,triangle:1,scramble:1,sweep:1,block:2,slip:1,sprawl:2,escape:1,counter:1,wind:1},
     sig:{n:'Ironjaw Hurricane',t:'strike',c:4,d:11,pos:'SC',react:[],x:'A storm of strikes that nothing can stop.'}}

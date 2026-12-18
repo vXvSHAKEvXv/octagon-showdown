@@ -1,6 +1,6 @@
 # Octagon Showdown
 
-An original mixed martial arts card game for the browser. Pick one of four original fighters, fight for position with strikes, takedowns and submissions, and win by knockout, submission or the judges' decision over three rounds. A fight takes about 10 minutes.
+An original mixed martial arts card game for the browser. Pick one of four original fighters, fight for position with strikes, takedowns and submissions, and win by knockout, submission or the judges' decision over three rounds. A fight takes about 10 to 15 minutes.
 
 ![The four fighters](art/portraits.png)
 
@@ -32,10 +32,10 @@ The full rules, card list and deck lists are in the game's "How to play" panel.
 
 | Fighter | Style | Health | Passive | Signature |
 | --- | --- | --- | --- | --- |
-| Rafe Castellan "Lightning" | Striker | 34 | Strikes costing 2 or less deal +1 | Thunderclap Spin |
-| Bruno Kowal "The Bear" | Wrestler | 40 | Takedowns cost 1 less and deal +2; Ground & Pound +2 | Avalanche Suplex |
-| Mika Aoyama "Silk" | Grappler | 30 | Submissions cost 1 less | Python Coil |
-| Cass Boone "Ironjaw" | Balanced | 30 | Stamina max 11; +1 Momentum each round | Ironjaw Hurricane |
+| Rafe Castellan "Lightning" | Striker | 41 | Strikes costing 2 or less deal +1 | Thunderclap Spin |
+| Bruno Kowal "The Bear" | Wrestler | 48 | Takedowns cost 1 less and deal +2; Ground & Pound +2 | Avalanche Suplex |
+| Mika Aoyama "Silk" | Grappler | 36 | Submissions cost 1 less | Python Coil |
+| Cass Boone "Ironjaw" | Balanced | 36 | Stamina max 11; +1 Momentum each round | Ironjaw Hurricane |
 
 All fighters, names and artwork are original to this game. Portrait SVGs are in `art/fighters/`.
 
