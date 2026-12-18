@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 240" role="img" aria-label="Portrait of Cass Boone, balanced" xmlns="http://www.w3.org/2000/svg" width="600">
+  <title>Cass Boone "Ironjaw"</title>
+  <defs><linearGradient id="bgcassx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26160f"/><stop offset="1" stop-color="#5a3320"/></linearGradient></defs>
+  <rect x="0" y="0" width="200" height="240" fill="url(#bgcassx)"/>
+  <polygon points="96,40 182,40 182,62 150,76 150,100 170,118 170,140 80,140 80,118 100,100 100,76 74,62 74,50" fill="#e8641b" opacity=".24"/>
+  <polygon points="0,150 200,110 200,128 0,170" fill="#e8641b" opacity=".16"/>
+  
+  <g transform="translate(100 0) scale(1.04 1) translate(-100 0)">
+    <path d="M10,240 L10,214 C10,192 44,180 80,172 L120,172 C156,180 190,192 190,214 L190,240 Z" fill="#7a4a2e"/>
+    <path d="M70,186 C84,196 116,196 130,186" fill="none" stroke="#5f3720" stroke-width="3" stroke-linecap="round"/>
+    <path d="M100,196 L100,226" stroke="#5f3720" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <rect x="84" y="136" width="32" height="42" rx="12" fill="#5f3720"/>
+  <ellipse cx="62" cy="104" rx="6" ry="10" fill="#5f3720"/>
+  <ellipse cx="138" cy="104" rx="6" ry="10" fill="#5f3720"/>
+  <path d="M60,92 C60,62 78,52 100,52 C122,52 140,62 140,92 L138,124 Q134,152 100,153 Q66,152 62,124 Z" fill="#7a4a2e"/>
+  <path d="M70,122 C76,140 90,148 100,148" fill="none" stroke="#5f3720" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+  <ellipse cx="84" cy="98" rx="7.5" ry="4.6" fill="#f6f6f6"/><ellipse cx="116" cy="98" rx="7.5" ry="4.6" fill="#f6f6f6"/>
+  <circle cx="86" cy="98.5" r="3.3" fill="#1a1410"/><circle cx="118" cy="98.5" r="3.3" fill="#1a1410"/>
+  <path d="M74,89 Q84,84 94,90" fill="none" stroke="#1a120c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M106,90 Q116,84 126,89" fill="none" stroke="#1a120c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M100,100 C97,110 94,116 98,119 L104,119" fill="none" stroke="#5f3720" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88,134 Q100,138 112,134" fill="none" stroke="#3a1c14" stroke-width="3.2" stroke-linecap="round"/>
+  <g fill="#1a120c"><circle cx="76" cy="62" r="15"/><circle cx="100" cy="54" r="17"/><circle cx="124" cy="62" r="15"/><circle cx="64" cy="78" r="10"/><circle cx="136" cy="78" r="10"/></g>
+      <path d="M60,84 C80,72 120,72 140,84 L140,94 C120,84 80,84 60,94 Z" fill="#e8641b"/>
+  <g>
+    <circle cx="52" cy="178" r="25" fill="#e8641b"/><rect x="38" y="190" width="28" height="9" rx="3" fill="#e8641b" opacity=".9"/>
+    <circle cx="148" cy="178" r="25" fill="#e8641b"/><rect x="134" y="190" width="28" height="9" rx="3" fill="#e8641b" opacity=".9"/>
+    <path d="M42,168 C46,160 58,158 66,162" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+    <path d="M138,162 C146,158 156,160 160,168" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+  </g>
+  <polygon points="0,206 200,198 200,236 0,240" fill="#e8641b"/>
+  <text x="100" y="222" text-anchor="middle" font-family="'Big Shoulders Display','Impact','Arial Narrow',sans-serif" font-weight="900" font-size="26" letter-spacing="1" fill="#1a120c">CASS</text>
+  <text x="100" y="234" text-anchor="middle" font-family="'Barlow','Arial',sans-serif" font-weight="700" font-size="8.5" letter-spacing="3" fill="#1a120c">IRONJAW</text>
+</svg>
