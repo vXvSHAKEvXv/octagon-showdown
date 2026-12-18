@@ -18,7 +18,7 @@ Keyboard: `1`–`7` play a card, `R` rests, `D` redraws a hand with no playable 
 
 ## Rules in brief
 
-- 3 rounds of 8 turns (4 per fighter). Each turn: draw to 7 cards, gain 2 stamina, then play one card, use your signature, or Rest for +3 stamina.
+- 3 rounds of 12 turns (6 per fighter). Each turn: draw to 7 cards, gain 2 stamina, then play one card, use your signature, or Rest for +3 stamina.
 - Positions are Standing, Clinch and Ground (top or bottom). Every card says where it can be played.
 - Reactions (Block, Slip, Counter, Sprawl, Escape) are played on the opponent's turn.
 - If no card in your hand can be played, you may redraw your whole hand. It costs 1 stamina the first time in a round, 2 the second, and so on, and your turn carries on.
@@ -32,7 +32,7 @@ The full rules, card list and deck lists are in the game's "How to play" panel.
 
 | Fighter | Style | Health | Passive | Signature |
 | --- | --- | --- | --- | --- |
-| Rafe Castellan "Lightning" | Striker | 26 | Strikes costing 2 or less deal +1 | Thunderclap Spin |
+| Rafe Castellan "Lightning" | Striker | 34 | Strikes costing 2 or less deal +1 | Thunderclap Spin |
 | Bruno Kowal "The Bear" | Wrestler | 40 | Takedowns cost 1 less and deal +2; Ground & Pound +2 | Avalanche Suplex |
 | Mika Aoyama "Silk" | Grappler | 30 | Submissions cost 1 less | Python Coil |
 | Cass Boone "Ironjaw" | Balanced | 30 | Stamina max 11; +1 Momentum each round | Ironjaw Hurricane |

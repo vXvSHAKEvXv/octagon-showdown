@@ -36,7 +36,7 @@ function menuHTML(){
       <button class="mode" data-a="mode:tour"><h3>Tournament</h3><p>Four fighters, two semi-finals and a final. Any mix of humans and computer.</p></button>
     </div>
     <details class="rules"><summary>How to play</summary><ul>
-      <li><b>Rounds.</b> A fight is 3 rounds. Each fighter takes 4 turns per round.</li>
+      <li><b>Rounds.</b> A fight is 3 rounds. Each round is 12 turns, 6 for each fighter.</li>
       <li><b>Your turn.</b> You draw up to 7 cards and gain 2 stamina. Play one card, or Rest for +3 stamina (it also cycles out up to two cards you cannot use right now).</li>
       <li><b>Stamina.</b> The number in each card's circle is its cost. If you start an attack with 1 stamina or less you are gassed and it loses 2 damage. Leg kicks, body kicks and some other cards drain the other fighter's stamina.</li>
       <li><b>Position.</b> Standing, Clinch or Ground. Each card works only from certain positions. A takedown puts you on top. Scramble, Sweep or Hip Bump fixes a bad spot on the ground.</li>
@@ -135,7 +135,7 @@ function fightHTML(){
     else why='Wait for your turn';
     return cardHTML(me,id,idx,en,reacting&&en,why);
   }).join('');
-  return `<div class="top"><div class="rnd">Round ${G.round} of 3<small>Turn ${Math.min(G.turn+1,8)} of 8</small></div>
+  return `<div class="top"><div class="rnd">Round ${G.round} of 3<small>Turn ${Math.min(G.turn+1,TURNS)} of ${TURNS}</small></div>
       <button class="btn sm" data-a="menu">Quit to menu</button></div>
     <div class="board">
       ${panelHTML(G,R,R===v,false)}
