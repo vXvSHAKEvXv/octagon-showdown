@@ -224,10 +224,10 @@ const Stage=(function(){
     const a=ex.act,r=ex.res,att=a.by,def=1-att,segs=[],fx=[];let len=380;
     const id=a.sig?'sig_'+a.f:a.id;let out=r.out;
     const pt=PT[id]||['head',0,0];
-    const lab=txt=>fx.push({k:'float',i:def,txt:txt,col:'#fff',dy:-6});
-    if(out==='misread'){ fx.push({k:'float',i:def,txt:'MISREAD',col:'#ffd166',dy:-6}); out='land'; }
+    const lab=txt=>fx.push({k:'float',i:def,txt:txt,col:'#fff',dy:-2,dx:-34});
+    if(out==='misread'){ fx.push({k:'float',i:def,txt:'MISREAD',col:'#ffd166',dy:-2,dx:-34}); out='land'; }
     if(a.t==='feint'){
-      if(out==='feint'){ fx.push({k:'float',i:def,txt:'FEINT!',col:'#ffd166',dy:-6}); segs.push(D(off,300,{x:{dx:-8},a:-14,b:-10},22)); len=420; }
+      if(out==='feint'){ fx.push({k:'float',i:def,txt:'FEINT!',col:'#ffd166',dy:-2,dx:-34}); segs.push(D(off,300,{x:{dx:-8},a:-14,b:-10},22)); len=420; }
       return {segs:segs,len:len,fx:fx};
     }
     const gd=a.snap&&a.snap.pos==='G',dTop=gd&&a.snap.top===def;
@@ -236,7 +236,7 @@ const Stage=(function(){
         segs.push(D(off,260,dTop?{a:34,b:-6,shake:1}:{b:-112,shake:1},30));
         fx.push({k:'burst',i:def,j:pt[0],dy:pt[2],col:LOOKS[st.fid[att]].accent});
       } else if(out==='land'){ segs.push(D(off,320,{shake:2},18));len=420; }
-      else if(out==='block'){ segs.push(D(off,300,{shake:1},24));fx.push({k:'float',i:def,txt:'BLOCK',col:'#7fd1ff',dy:-6}); }
+      else if(out==='block'){ segs.push(D(off,300,{shake:1},24));fx.push({k:'float',i:def,txt:'BLOCK',col:'#7fd1ff',dy:-2,dx:-34}); }
       else if(out==='slip'){ segs.push(D(off,300,dTop?{a:30}:{b:-70},24));lab('SLIP'); }
       else if(out==='counter'){
         segs.push(D(off+60,220,{hn:R('head',-6,2)},34));segs.push(A(off+110,260,{shake:2},30));
@@ -256,7 +256,7 @@ const Stage=(function(){
         }
       } else if(out==='block'){
         segs.push(D(off,300,{hn:[22,-58],hf:[14,-54],a:2,b:14,x:{dx:-4}},24));
-        fx.push({k:'float',i:def,txt:'BLOCK',col:'#7fd1ff',dy:-6});
+        fx.push({k:'float',i:def,txt:'BLOCK',col:'#7fd1ff',dy:-2,dx:-34});
       } else if(out==='slip'){
         segs.push(D(off,300,{a:-18,b:-8,dy:6,x:{dx:-10}},24));lab('SLIP');
       } else if(out==='counter'){
@@ -321,7 +321,7 @@ const Stage=(function(){
         for(let q=queue.length-1;q>=0&&!ex;q--) if(queue[q].act&&!queue[q].res) ex=queue[q];
         if(!ex&&ev.k==='dmg'){ const lq=queue[queue.length-1]; if(lq&&lq.solo&&lq.solo.k==='choke'){ (lq.dmg=lq.dmg||[]).push(ev); continue; } if(cur&&!cur.ex&&cur.choke&&!cur.dmgDone){ st.floats.push({i:ev.who,txt:'-'+ev.amt,col:'#ff6b6b',t0:st.t,dy:-24,big:1}); continue; } }
         if(!ex){ if(ev.k==='dmg') st.floats.push({i:ev.who,txt:'-'+ev.amt,col:'#ff6b6b',t0:st.t,dy:-24,big:1}); continue; }
-        if(ev.k==='rx') ex.rx=ev; else if(ev.k==='dmg') ex.dmg.push(ev); else { ex.res=ev; if(cur&&cur.ex===ex&&!cur.finished) finishEx(); }
+        if(ev.k==='rx') ex.rx=ev; else if(ev.k==='dmg') ex.dmg.push(ev); else { ex.res=ev; if(ex.act.hidden){ ex.act.id=ev.id; ex.act.t=ev.t; } if(cur&&cur.ex===ex&&!cur.finished) finishEx(); }
       } else queue.push({solo:ev});
     }
     if(queue.length>6){ const keep=queue.slice(-3); for(const q of queue.slice(0,-3)){ const s=q.solo?q.solo.snap:(q.res?q.res.snap:null); if(s) st.snap=s; if(q.solo&&q.solo.k==='round'){st.over=null;} } queue=keep; }

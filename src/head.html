@@ -128,7 +128,8 @@ details.rules ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;max-widt
 .card.rx{border-color:var(--t-react);box-shadow:0 0 0 2px var(--t-react)}
 .card.rx:disabled{box-shadow:none}
 .t-strike{--tc:var(--t-strike)}.t-takedown{--tc:var(--t-takedown)}.t-sub{--tc:var(--t-sub)}.t-react{--tc:var(--t-react)}.t-move{--tc:var(--t-move)}.t-cond{--tc:var(--t-cond)}.t-feint{--tc:var(--t-sig)}
-.card.cmb{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.card.cmb,.card.cmb:hover{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.card.rx:not(:disabled):hover{border-color:var(--t-react)}
 .odds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.odds span{border:1px solid var(--line);border-radius:3px;padding:2px 8px;font-size:13.5px;font-variant-numeric:tabular-nums}.odds b{font-family:var(--disp);font-size:16px;letter-spacing:.03em}
 .hand .card{min-width:0}
 @media (min-width:1040px){.hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow-x:visible}.hand .card{flex:none}.hand .card .cn{font-size:18px}}

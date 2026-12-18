@@ -94,10 +94,12 @@ function ppos(G,i){ return G.pos==='G' ? (G.top===i?'T':'B') : G.pos; }
 const CHAIN={strike:['strike','takedown'],takedown:['strike'],feint:['strike','takedown','sub'],move:['strike','takedown','sub']};
 const ATTACK=['strike','takedown','sub','feint'];
 function costIn(G,i,def){ return Math.max(0,costOf(G.p[i],def)-(G.chain&&G.active===i&&def.t!=='react'?1:0)); }
-function attackOdds(G,i){
+function attackOdds(G,i,act){
   const f=FIGHTERS[G.p[i].f],pp=ppos(G,i),w={strike:0,takedown:0,sub:0,feint:0};
+  const allow=act&&act.follow?CHAIN[act.chainT]||[]:null;
   for (const [id,n] of Object.entries(f.deck)){
     const c=CARDS[id]; if (!ATTACK.includes(c.t)||!c.pos.includes(pp)) continue;
+    if (allow&&(!allow.includes(c.t)||id===act.chainId)) continue;
     if (G.lock===i&&(c.t==='takedown'||c.t==='sub')) continue;
     w[c.t]+=n;
   }
@@ -186,10 +188,10 @@ function playCard(G,i,idx){
   if (id==null) return false;
   const def=CARDS[id];
   if (!canPlay(G,i,def).ok) return false;
-  const gas=p.st<=1,follow=!!G.chain;
+  const gas=p.st<=1,follow=!!G.chain,st0=p.st,chainT=follow?G.chain.t:null,chainId=follow?G.chain.id:null;
   p.st-=costIn(G,i,def); p.hand.splice(idx,1); p.disc.push(id);
   G.fx=[false,false]; G.chain=null;
-  dispatch(G,{by:i,def,sig:false,gas,follow});
+  dispatch(G,{by:i,def,sig:false,gas,follow,st0,chainT,chainId});
   post(G);
   return true;
 }
@@ -209,7 +211,7 @@ function canRedraw(G,i){
   const p=G.p[i],cost=p.redraws+1;
   if (G.over||G.phase!=='play'||G.active!==i) return {ok:false,cost,why:'Not your turn'};
   if (G.chain) return {ok:false,cost,why:'Finish or end your combo first'};
-  if (p.hand.some(id=>canPlay(G,i,CARDS[id]).ok)) return {ok:false,cost,why:'You still have a playable card'};
+  if (p.hand.some(id=>id!=='feint'&&canPlay(G,i,CARDS[id]).ok)) return {ok:false,cost,why:'You still have a playable card'};
   if (p.st<cost) return {ok:false,cost,why:'Need '+cost+' stamina'};
   return {ok:true,cost};
 }
@@ -251,11 +253,12 @@ function rest(G,i){
 }
 
 function reactOptions(G,d,act){
-  const p=G.p[d],out=[];
+  const p=G.p[d],out=[],P=act.hidden?(G.pending===act&&G.odds?G.odds:attackOdds(G,act.by,act)):null;
   p.hand.forEach((id,idx)=>{
     const c=CARDS[id];
     if (c.t!=='react') return;
-    if (!act.hidden){
+    if (act.hidden){ if (!(P[c.rx]>0)) return; }
+    else {
       if (c.rx!==act.def.t) return;
       if (act.def.react && !act.def.react.includes(id)) return;
     }
@@ -268,11 +271,11 @@ function reactOptions(G,d,act){
 function dispatch(G,act){
   const def=act.def,d=1-act.by;
   act.hidden=!act.sig&&ATTACK.includes(def.t);
-  emit(G,{k:'act',by:act.by,id:def.id,t:def.t,sig:!!act.sig,hidden:act.hidden,f:G.p[act.by].f,snap:snapOf(G)});
+  emit(G,{k:'act',by:act.by,id:act.hidden?null:def.id,t:act.hidden?null:def.t,sig:!!act.sig,hidden:act.hidden,f:G.p[act.by].f,snap:snapOf(G)});
   if (act.sig||act.hidden){
     if (reactOptions(G,d,act).length){
       if (act.hidden) say(G,short(G,act.by)+' makes a move'+(act.follow?' in combination':'')+'.');
-      G.phase='react'; G.pending=act; G.odds=act.hidden?attackOdds(G,act.by):null; return;
+      G.phase='react'; G.pending=act; G.odds=act.hidden?attackOdds(G,act.by,act):null; return;
     }
   }
   if (!act.sig) say(G,short(G,act.by)+(act.follow?' follows up with ':' goes for ')+def.n+'.');
@@ -435,8 +438,8 @@ function cardScore(G,i,id,def,pp,locked,oppLocked){
     case 'react': s=locked?22:-9; break;
     case 'cond': s=p.st<=3?10:(p.st<=5?3:-4); break;
     case 'feint': {
-      const fol=p.hand.some(x=>{const c=CARDS[x];return (c.t==='strike'||c.t==='takedown'||c.t==='sub')&&c.pos.includes(pp)&&costOf(p,c)-1<=p.st-cost;});
-      s=fol?9:1; break; }
+      const fol=p.hand.some(x=>{const c=CARDS[x];if(!(c.t==='strike'||c.t==='takedown'||c.t==='sub'))return false;if(locked&&c.t!=='strike')return false;return c.pos.includes(pp)&&costOf(p,c)-1<=p.st-cost;});
+      s=fol?9:-2; break; }
   }
   if (locked&&!(id==='escape'||id==='scramble'||id==='sweep')) s*=0.35;
   s-=cost*0.7; if (p.st-cost<1) s-=3;

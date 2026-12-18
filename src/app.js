@@ -43,7 +43,7 @@ function menuHTML(){
       <li><b>Position.</b> Standing, Clinch or Ground. Each card works only from certain positions. A takedown puts you on top. Scramble, Sweep or Hip Bump fixes a bad spot on the ground.</li>
       <li><b>Reads.</b> Attack cards are played face down. Before you see the attack you may commit one reaction: Block, Slip or Counter against strikes, Sprawl against takedowns, Escape against submissions. You see the odds of what their deck can throw from that position. A reaction of the wrong type is wasted. Signature moves are announced.</li>
       <li><b>Feints.</b> A Feint fakes an attack. If your opponent reacts to it, their reaction is wasted and you gain 1 Momentum.</li>
-      <li><b>Combos.</b> If your card lands without being answered, you may play one follow-up card that turn for 1 less stamina. A strike chains into a different strike or a takedown; a takedown into a strike; a feint or a position change into a strike, takedown or submission. Any reaction breaks the combo.</li>
+      <li><b>Combos.</b> If your card lands without being answered, you may play one follow-up card that turn for 1 less stamina. A strike chains into a different strike or a takedown; a takedown into a strike; a feint or a position change into a strike, takedown or submission. A reaction that answers the attack breaks the combo; a wasted one does not.</li>
       <li><b>Submissions.</b> A submission locks a hold: the trapped fighter takes 3 at the start of each of their turns. A second submission while the hold is on makes them tap. While trapped you cannot shoot a takedown, pull guard or try your own submission. Escape, Scramble, Sweep, Hip Bump, Separate or Stand Up breaks the hold, and so does the bell.</li>
       <li><b>Redraw.</b> If none of your cards can be played, you may discard your hand and draw a new one. It costs 1 stamina the first time in a round, 2 the second, and so on, and your turn carries on.</li>
       <li><b>Momentum and signatures.</b> Landing attacks builds Momentum up to 5, and every strike you take costs you 1. Spend 3 on your signature move, once per round.</li>
@@ -73,10 +73,11 @@ function pickHTML(){
 
 function panelHTML(G,i,isMe,left){
   const p=G.p[i],f=FIGHTERS[p.f],pct=Math.round(100*p.hp/p.max);
+  const st=G.phase==='react'&&G.pending&&G.pending.hidden&&G.pending.by===i&&G.pending.st0!=null?G.pending.st0:p.st;
   const chips=[];
   if(G.pos==='G') chips.push(`<span class="chip pos">${G.top===i?'On top':'On bottom'}</span>`);
   if(G.lock===i) chips.push('<span class="chip warn">Trapped in hold</span>');
-  if(p.st<=1) chips.push('<span class="chip warn">Gassed</span>');
+  if(st<=1) chips.push('<span class="chip warn">Gassed</span>');
   if(p.mo>=3&&p.sig) chips.push(`<span class="chip gold">${canSig(G,i).ok?'Signature ready':'Signature charged'}</span>`);
   if(!p.sig) chips.push('<span class="chip">Signature used</span>');
   const who=S.humans[0]&&S.humans[1]?`Player ${i+1}`:(S.humans[i]?'You':'Computer');
@@ -85,14 +86,14 @@ function panelHTML(G,i,isMe,left){
     <div class="who"><span class="nm">${f.short}</span><span class="cn">${i===0?'Blue':'Red'}&nbsp;corner &middot; ${who.replace(' ','&nbsp;')}</span></div>
     <div class="sub">${f.name} &ldquo;${f.nick}&rdquo; &middot; ${f.style}</div></div></div>
     <div class="meter"><label>HP</label><div class="bar"><i class="${pct<=30?'low':''}" style="width:${pct}%"></i></div><b>${p.hp}/${p.max}</b></div>
-    <div class="meter"><label>STA</label><div class="pips">${pips(p.st,p.maxst,'pip')}</div><b>${p.st}</b></div>
+    <div class="meter"><label>STA</label><div class="pips">${pips(st,p.maxst,'pip')}</div><b>${st}</b></div>
     <div class="meter"><label>MOM</label><div class="pips">${pips(p.mo,5,'dia')}</div><b>${p.mo}</b></div>
     <div class="chips">${chips.join('')}</div>
     <div class="sub">${isMe?'':`Hand: ${p.hand.length} cards &middot; `}Deck ${p.deck.length}</div></section>`;
 }
 
 function cardHTML(p,id,idx,enabled,rx,why,cmb){
-  const def=CARDS[id],d=dispDmg(p,def),G=S.G,pi=G?G.p.indexOf(p):-1,cost=pi>=0?costIn(G,pi,def):costOf(p,def);
+  const def=CARDS[id],d=dispDmg(p,def),G=S.G,pi=G?G.p.indexOf(p):-1,cost=pi>=0&&enabled?costIn(G,pi,def):costOf(p,def);
   const stat=d>0?`${d}<small>DMG</small>`:(def.id==='wind'?`+4<small>STA</small>`:`<small>${TYPEL[def.t]}</small>`);
   return `<button class="card t-${def.t}${rx?' rx':''}${cmb?' cmb':''}" data-a="${rx?'react':'card'}:${idx}"${enabled?'':' disabled'} title="${enabled?'':why||''}">
     <span class="hd"><span class="ct">${TYPEL[def.t]}${def.pos&&def.t!=='react'?'<br>'+(def.pos.length===4?'Anywhere':def.pos.split('').map(c=>({S:'Stand',C:'Clinch',T:'Top',B:'Bottom'}[c])).join('/<wbr>')):''}</span><span class="cost">${cost}</span></span>
@@ -119,12 +120,13 @@ function fightHTML(){
       const od=G.odds||attackOdds(G,a.by),nm={strike:'Strike',takedown:'Takedown',sub:'Submission',feint:'Feint'};
       const rows=Object.keys(nm).filter(k=>od[k]>0).sort((x,y)=>od[y]-od[x]).map(k=>`<span>${nm[k]} <b>${Math.round(od[k]*100)}%</b></span>`).join('');
       prompt=`Read it!<small>Commit a reaction before you see the attack, or take it.</small>`;
-      threat=`<div class="threat"><b>${short(G,a.by)}</b> makes a move${a.follow?' in combination':''} from ${G.pos==='G'?(G.top===a.by?'top position':'the bottom'):POSN[G.pos].toLowerCase()}. A reaction of the wrong type is wasted.${G.lock===v?' You are trapped: a submission now makes you tap.':''}
+      threat=`<div class="threat"><b>${short(G,a.by)}</b> makes a move${a.follow?` following up a ${CARDS[a.chainId].n}`:''} from ${G.pos==='G'?(G.top===a.by?'top position':'the bottom'):POSN[G.pos].toLowerCase()}. A reaction of the wrong type is wasted.${G.lock===v?' You are trapped: a submission now makes you tap.':''}
         <div class="odds" aria-label="What their deck can throw from here">${rows}</div></div>`;
     } else threat=`<div class="threat"><b>${short(G,a.by)}</b> goes for <b>${a.def.n}</b>${dm?` (${dm} damage)`:''}. ${a.def.t==='sub'?(G.lock===v?'You are already trapped. This will make you tap out!':'It will lock a hold on you.'):a.def.t==='takedown'?'It will put you on the mat.':''}</div>`;
     actions=`<button class="btn" data-a="take">Take the hit (T)</button>`;
   } else if(myTurn&&G.chain){
-    prompt=`Combo!<small>Follow up with a highlighted card for 1 less stamina, or end your turn.</small>`;
+    const nf=me.hand.filter(id=>canPlay(G,v,CARDS[id]).ok).length;
+    prompt=`Combo!<small>${nf} card${nf===1?'':'s'} can follow up for 1 less stamina, or end your turn.</small>`;
     actions=`<button class="btn" data-a="endcombo">End turn (E)</button>`;
   } else if(myTurn){
     const sg=FIGHTERS[me.f].sig,cs=canSig(G,v);
@@ -239,6 +241,15 @@ function render(){
   const vk=S.view+(S.view==='fight'?':'+(S.G&&S.G.seq0):'');
   app.innerHTML=`<div class="wrap">${body}</div>${overlayHTML()}`;
   if(vk!==S.lastView){ S.lastView=vk; window.scrollTo(0,0); }
+  if(G&&S.view==='fight'&&!S.cover){
+    const mine=canAct()&&(G.phase==='react'||!!G.chain),pk=mine?G.seq+':'+G.phase:'';
+    if(pk&&pk!==S.lastPrompt){
+      const pr=app.querySelector('.prompt'),first=app.querySelector('.hand .card.rx:not(:disabled),.hand .card.cmb');
+      if(pr&&window.innerWidth<880){ const r=pr.getBoundingClientRect(); if(r.top<0||r.top>innerHeight*.5) pr.scrollIntoView({block:'start'}); }
+      if(first){ const h=first.parentNode; h.scrollLeft=Math.max(0,first.offsetLeft-h.offsetLeft-8); }
+    }
+    S.lastPrompt=pk;
+  }
   if(G&&S.view==='fight'&&!S.cover){
     G.fx=[false,false];
     Stage.attach(document.getElementById('stageSlot'),G,!(S.humans[0]&&S.humans[1])&&S.viewer===1);
