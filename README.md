@@ -1,6 +1,6 @@
 # Octagon Showdown
 
-An original mixed martial arts card game for the browser. Pick one of four original fighters, fight for position with strikes, takedowns and submissions, and win by knockout, submission or the judges' decision over three rounds. A fight takes about 10 to 15 minutes.
+An original mixed martial arts card game for the browser. Pick one of four original fighters, fight for position with strikes, takedowns and submissions, and win by knockout, submission or the judges' decision over three rounds. A fight takes about 10 minutes.
 
 ![The four fighters](art/portraits.png)
 
@@ -14,13 +14,14 @@ Modes:
 - **Two players**: share one screen; a cover screen hides each hand between turns.
 - **Tournament**: four fighters, any mix of humans and computer, two semi-finals and a final.
 
-Keyboard: `1`–`7` play a card, `R` rests, `S` uses your signature, `T` takes the hit, `Enter` starts the next round or dismisses the hand-off cover.
+Keyboard: `1`–`7` play a card, `R` rests, `D` redraws a hand with no playable cards, `S` uses your signature, `T` takes the hit, `Enter` starts the next round or dismisses the hand-off cover.
 
 ## Rules in brief
 
 - 3 rounds of 8 turns (4 per fighter). Each turn: draw to 7 cards, gain 2 stamina, then play one card, use your signature, or Rest for +3 stamina.
 - Positions are Standing, Clinch and Ground (top or bottom). Every card says where it can be played.
 - Reactions (Block, Slip, Counter, Sprawl, Escape) are played on the opponent's turn.
+- If no card in your hand can be played, you may redraw your whole hand. It costs 1 stamina the first time in a round, 2 the second, and so on, and your turn carries on.
 - A submission locks a hold: 3 damage at the start of each of the trapped fighter's turns, and a second submission makes them tap.
 - Landing attacks builds Momentum. Spend 3 on your fighter's signature move, once per round.
 - Rounds are scored on damage plus turns spent on top: 10-9, or 10-8 for a gap of 10 or more.

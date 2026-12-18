@@ -42,10 +42,11 @@ function menuHTML(){
       <li><b>Position.</b> Standing, Clinch or Ground. Each card works only from certain positions. A takedown puts you on top. Scramble, Sweep or Hip Bump fixes a bad spot on the ground.</li>
       <li><b>Reactions.</b> When you are attacked you may play a reaction from your hand: Block, Slip or Counter against strikes, Sprawl against takedowns, Escape against submissions.</li>
       <li><b>Submissions.</b> A submission locks a hold: the trapped fighter takes 3 at the start of each of their turns. A second submission while the hold is on makes them tap. While trapped you cannot shoot a takedown, pull guard or try your own submission. Escape, Scramble, Sweep, Hip Bump, Separate or Stand Up breaks the hold, and so does the bell.</li>
+      <li><b>Redraw.</b> If none of your cards can be played, you may discard your hand and draw a new one. It costs 1 stamina the first time in a round, 2 the second, and so on, and your turn carries on.</li>
       <li><b>Momentum and signatures.</b> Landing attacks builds Momentum up to 5, and every strike you take costs you 1. Spend 3 on your signature move, once per round.</li>
       <li><b>Winning.</b> Drop your opponent's health to 0, make them tap, or win the scorecards. A round is scored by damage dealt plus turns spent on top: 10-9 for the winner, 10-8 for a gap of 10 or more. Level totals after three rounds go to whoever dealt more damage. Between rounds both fighters recover 4 stamina and 3 health.</li>
       <li><b>Decks.</b> Every fighter brings a 40-card deck with moves for every position.</li>
-      <li><b>Keys.</b> 1 to 7 play a card, R rests, S uses your signature, T takes the hit.</li></ul></details>`;
+      <li><b>Keys.</b> 1 to 7 play a card, R rests, D redraws, S uses your signature, T takes the hit, Enter starts the next round.</li></ul></details>`;
 }
 
 function pickHTML(){
@@ -116,7 +117,9 @@ function fightHTML(){
   } else if(myTurn){
     const sg=FIGHTERS[me.f].sig,cs=canSig(G,v);
     prompt=`Your turn<small>Play a card, use your signature, or rest.</small>`;
+    const rd=canRedraw(G,v);
     actions=`<button class="btn" data-a="rest">Rest +3 stamina (R)</button>
+      <button class="btn" data-a="redraw"${rd.ok?'':' disabled'} title="${rd.ok?'Discard your hand and draw a new one. Does not end your turn.':rd.why}">Redraw hand &middot; ${rd.cost} sta (D)</button>
       <button class="btn gold" data-a="sig"${cs.ok?'':' disabled'} title="${cs.ok?'':cs.why}">Signature: ${sg.n} &middot; ${costOf(me,sg)} sta &middot; 3 mom (S)</button>`;
   } else if(G.over){ prompt='Fight over';
   } else if(G.phase==='break'){ prompt=`End of round ${G.round}`;
@@ -279,6 +282,7 @@ function handle(a){
     case 'react': if(canAct()&&G.phase==='react'){ doReact(G,+x); tick(); } break;
     case 'take': if(canAct()&&G.phase==='react'){ doReact(G,null); tick(); } break;
     case 'rest': if(canAct()&&G.phase==='play'){ rest(G,S.viewer); tick(); } break;
+    case 'redraw': if(canAct()&&G.phase==='play'){ redraw(G,S.viewer); tick(); } break;
     case 'sig': if(canAct()&&G.phase==='play'){ playSig(G,S.viewer); tick(); } break;
     case 'next': if(G&&G.phase==='break'){ nextRound(G); tick(); } break;
     case 'cover': S.viewer=S.pend; S.cover=false; render(); break;
@@ -304,6 +308,7 @@ document.addEventListener('keydown',e=>{
     if(G.phase==='react') handle('react:'+idx); else handle('card:'+idx);
   } else if(key==='r'&&G.phase==='play') handle('rest');
   else if(key==='s'&&G.phase==='play') handle('sig');
+  else if(key==='d'&&G.phase==='play') handle('redraw');
   else if(key==='t'&&G.phase==='react') handle('take');
 });
 render();

@@ -72,7 +72,7 @@ function shuffle(a){ for (let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j
 function deckOf(fid){ const d=[]; for (const [id,n] of Object.entries(FIGHTERS[fid].deck)) for (let k=0;k<n;k++) d.push(id); return d; }
 function mkPlayer(fid){
   const f=FIGHTERS[fid], max=fid==='cass'?11:10;
-  return {f:fid,hp:f.hp,max:f.hp,st:max,maxst:max,mo:0,hand:[],deck:shuffle(deckOf(fid)),disc:[],sig:true,dealt:0};
+  return {f:fid,hp:f.hp,max:f.hp,st:max,maxst:max,mo:0,hand:[],deck:shuffle(deckOf(fid)),disc:[],sig:true,dealt:0,redraws:0};
 }
 function drawTo(p,n){
   while (p.hand.length<n){
@@ -181,6 +181,26 @@ function playSig(G,i){
   G.fx=[false,false];
   say(G,short(G,i)+' unleashes '+def.n+'!');
   dispatch(G,{by:i,def,sig:true,gas});
+  post(G);
+  return true;
+}
+
+function canRedraw(G,i){
+  const p=G.p[i],cost=p.redraws+1;
+  if (G.over||G.phase!=='play'||G.active!==i) return {ok:false,cost,why:'Not your turn'};
+  if (p.hand.some(id=>canPlay(G,i,CARDS[id]).ok)) return {ok:false,cost,why:'You still have a playable card'};
+  if (p.st<cost) return {ok:false,cost,why:'Need '+cost+' stamina'};
+  return {ok:true,cost};
+}
+
+function redraw(G,i){
+  const r=canRedraw(G,i);
+  if (!r.ok) return false;
+  const p=G.p[i],n=p.hand.length||HAND;
+  p.st-=r.cost; p.redraws++;
+  p.disc.push(...p.hand); p.hand=[];
+  drawTo(p,Math.max(n,HAND));
+  say(G,short(G,i)+' redraws a new hand (-'+r.cost+' stamina).');
   post(G);
   return true;
 }
@@ -334,7 +354,7 @@ function nextRound(G){
   G.round++; G.rd={dmg:[0,0],ctrl:[0,0]};
   G.pos='S'; G.top=null; G.lock=null; G.pending=null; G.turn=0;
   G.start=G.round%2===1?0:1; G.active=G.start;
-  G.p.forEach(p=>{ p.hp=Math.min(p.max,p.hp+3); p.st=Math.min(p.maxst,p.st+4); p.sig=true; if (p.f==='cass') gain(p,1); });
+  G.p.forEach(p=>{ p.hp=Math.min(p.max,p.hp+3); p.st=Math.min(p.maxst,p.st+4); p.sig=true; p.redraws=0; if (p.f==='cass') gain(p,1); });
   emit(G,{k:'round',snap:snapOf(G)});
   say(G,'Round '+G.round+'. Fight!');
   beginTurn(G);
@@ -377,6 +397,8 @@ function aiAct(G,i){
   });
   const sg=FIGHTERS[p.f].sig;
   if (canSig(G,i).ok) opts.push({k:'sig',s:sg.d*1.4+9+Math.random()*3-costOf(p,sg)*0.5+(oppLocked&&sg.t==='sub'?100:0)});
+  const rd=canRedraw(G,i);
+  if (rd.ok&&p.st-rd.cost>=2) opts.push({k:'redraw',s:6-rd.cost*1.5+Math.random()*2});
   opts.push({k:'rest',s:p.st<=2?8+Math.random()*2:(opts.length?0.5:5)});
   opts.sort((a,b)=>b.s-a.s);
   return opts[0];
@@ -410,6 +432,7 @@ function aiStep(G,d){
     const a=aiAct(G,d);
     if (a.k==='sig') ok=playSig(G,d);
     else if (a.k==='card') ok=playCard(G,d,a.idx);
+    else if (a.k==='redraw') ok=redraw(G,d);
   }
   if (!ok&&!G.over){ if (G.phase==='react') doReact(G,null); else rest(G,d); }
 }
