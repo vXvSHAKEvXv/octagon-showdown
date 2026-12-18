@@ -14,13 +14,15 @@ Modes:
 - **Two players**: share one screen; a cover screen hides each hand between turns.
 - **Tournament**: four fighters, any mix of humans and computer, two semi-finals and a final.
 
-Keyboard: `1`–`7` play a card, `R` rests, `D` redraws a hand with no playable cards, `S` uses your signature, `T` takes the hit, `Enter` starts the next round or dismisses the hand-off cover.
+Keyboard: `1`–`7` play a card, `R` rests, `D` redraws a hand with no playable cards, `E` ends a combo, `S` uses your signature, `T` takes the hit, `Enter` starts the next round or dismisses the hand-off cover.
 
 ## Rules in brief
 
 - 3 rounds of 12 turns (6 per fighter). Each turn: draw to 7 cards, gain 2 stamina, then play one card, use your signature, or Rest for +3 stamina.
 - Positions are Standing, Clinch and Ground (top or bottom). Every card says where it can be played.
-- Reactions (Block, Slip, Counter, Sprawl, Escape) are played on the opponent's turn.
+- **Reads:** attacks are played face down. The defender sees the odds of what the attacker's deck can throw from that position and commits a reaction (Block, Slip, Counter, Sprawl, Escape) blind. A reaction of the wrong type is wasted.
+- **Feints:** fake an attack. A reaction spent on it is wasted and the attacker gains Momentum.
+- **Combos:** a card that lands unanswered can be followed by one more card that turn for 1 less stamina (strike into strike or takedown, takedown into strike, feint or position change into strike, takedown or submission).
 - If no card in your hand can be played, you may redraw your whole hand. It costs 1 stamina the first time in a round, 2 the second, and so on, and your turn carries on.
 - A submission locks a hold: 3 damage at the start of each of the trapped fighter's turns, and a second submission makes them tap.
 - Landing attacks builds Momentum. Spend 3 on your fighter's signature move, once per round.
@@ -32,10 +34,10 @@ The full rules, card list and deck lists are in the game's "How to play" panel.
 
 | Fighter | Style | Health | Passive | Signature |
 | --- | --- | --- | --- | --- |
-| Rafe Castellan "Lightning" | Striker | 41 | Strikes costing 2 or less deal +1 | Thunderclap Spin |
-| Bruno Kowal "The Bear" | Wrestler | 48 | Takedowns cost 1 less and deal +2; Ground & Pound +2 | Avalanche Suplex |
-| Mika Aoyama "Silk" | Grappler | 36 | Submissions cost 1 less | Python Coil |
-| Cass Boone "Ironjaw" | Balanced | 36 | Stamina max 11; +1 Momentum each round | Ironjaw Hurricane |
+| Rafe Castellan "Lightning" | Striker | 44 | Strikes costing 2 or less deal +1 | Thunderclap Spin |
+| Bruno Kowal "The Bear" | Wrestler | 46 | Takedowns cost 1 less and deal +2; Ground & Pound +2 | Avalanche Suplex |
+| Mika Aoyama "Silk" | Grappler | 35 | Submissions cost 1 less | Python Coil |
+| Cass Boone "Ironjaw" | Balanced | 39 | Stamina max 11; +1 Momentum each round | Ironjaw Hurricane |
 
 All fighters, names and artwork are original to this game. Portrait SVGs are in `art/fighters/`.
 

@@ -2,7 +2,8 @@
 const app=document.getElementById('app');
 const S={view:'menu',mode:'cpu',picks:[null,null],hum:{rafe:true,bruno:false,mika:false,cass:false},
   G:null,humans:[true,false],viewer:0,cover:false,pend:0,tour:null,timer:null,onEnd:null};
-const TYPEL={strike:'Strike',takedown:'Takedown',sub:'Submission',react:'Reaction',move:'Position',cond:'Recovery'};
+const TYPEL={strike:'Strike',takedown:'Takedown',sub:'Submission',react:'Reaction',move:'Position',cond:'Recovery',feint:'Feint'};
+const POSN={S:'Standing',C:'Clinch',G:'Ground'};
 const decider=G=>G.phase==='react'?1-G.pending.by:G.active;
 const FIDS=Object.keys(FIGHTERS);
 
@@ -40,13 +41,15 @@ function menuHTML(){
       <li><b>Your turn.</b> You draw up to 7 cards and gain 2 stamina. Play one card, or Rest for +3 stamina (it also cycles out up to two cards you cannot use right now).</li>
       <li><b>Stamina.</b> The number in each card's circle is its cost. If you start an attack with 1 stamina or less you are gassed and it loses 2 damage. Leg kicks, body kicks and some other cards drain the other fighter's stamina.</li>
       <li><b>Position.</b> Standing, Clinch or Ground. Each card works only from certain positions. A takedown puts you on top. Scramble, Sweep or Hip Bump fixes a bad spot on the ground.</li>
-      <li><b>Reactions.</b> When you are attacked you may play a reaction from your hand: Block, Slip or Counter against strikes, Sprawl against takedowns, Escape against submissions.</li>
+      <li><b>Reads.</b> Attack cards are played face down. Before you see the attack you may commit one reaction: Block, Slip or Counter against strikes, Sprawl against takedowns, Escape against submissions. You see the odds of what their deck can throw from that position. A reaction of the wrong type is wasted. Signature moves are announced.</li>
+      <li><b>Feints.</b> A Feint fakes an attack. If your opponent reacts to it, their reaction is wasted and you gain 1 Momentum.</li>
+      <li><b>Combos.</b> If your card lands without being answered, you may play one follow-up card that turn for 1 less stamina. A strike chains into a different strike or a takedown; a takedown into a strike; a feint or a position change into a strike, takedown or submission. Any reaction breaks the combo.</li>
       <li><b>Submissions.</b> A submission locks a hold: the trapped fighter takes 3 at the start of each of their turns. A second submission while the hold is on makes them tap. While trapped you cannot shoot a takedown, pull guard or try your own submission. Escape, Scramble, Sweep, Hip Bump, Separate or Stand Up breaks the hold, and so does the bell.</li>
       <li><b>Redraw.</b> If none of your cards can be played, you may discard your hand and draw a new one. It costs 1 stamina the first time in a round, 2 the second, and so on, and your turn carries on.</li>
       <li><b>Momentum and signatures.</b> Landing attacks builds Momentum up to 5, and every strike you take costs you 1. Spend 3 on your signature move, once per round.</li>
       <li><b>Winning.</b> Drop your opponent's health to 0, make them tap, or win the scorecards. A round is scored by damage dealt plus turns spent on top: 10-9 for the winner, 10-8 for a gap of 10 or more. Level totals after three rounds go to whoever dealt more damage. Between rounds both fighters recover 4 stamina and 3 health.</li>
       <li><b>Decks.</b> Every fighter brings a 40-card deck with moves for every position.</li>
-      <li><b>Keys.</b> 1 to 7 play a card, R rests, D redraws, S uses your signature, T takes the hit, Enter starts the next round.</li></ul></details>`;
+      <li><b>Keys.</b> 1 to 7 play a card, R rests, D redraws, E ends a combo, S uses your signature, T takes the hit, Enter starts the next round.</li></ul></details>`;
 }
 
 function pickHTML(){
@@ -88,11 +91,11 @@ function panelHTML(G,i,isMe,left){
     <div class="sub">${isMe?'':`Hand: ${p.hand.length} cards &middot; `}Deck ${p.deck.length}</div></section>`;
 }
 
-function cardHTML(p,id,idx,enabled,rx,why){
-  const def=CARDS[id],d=dispDmg(p,def),cost=costOf(p,def);
+function cardHTML(p,id,idx,enabled,rx,why,cmb){
+  const def=CARDS[id],d=dispDmg(p,def),G=S.G,pi=G?G.p.indexOf(p):-1,cost=pi>=0?costIn(G,pi,def):costOf(p,def);
   const stat=d>0?`${d}<small>DMG</small>`:(def.id==='wind'?`+4<small>STA</small>`:`<small>${TYPEL[def.t]}</small>`);
-  return `<button class="card t-${def.t}${rx?' rx':''}" data-a="${rx?'react':'card'}:${idx}"${enabled?'':' disabled'} title="${enabled?'':why||''}">
-    <span class="hd"><span class="ct">${TYPEL[def.t]}${def.pos&&def.t!=='react'?'<br>'+def.pos.split('').map(c=>({S:'Stand',C:'Clinch',T:'Top',B:'Bottom'}[c])).join('/<wbr>'):''}</span><span class="cost">${cost}</span></span>
+  return `<button class="card t-${def.t}${rx?' rx':''}${cmb?' cmb':''}" data-a="${rx?'react':'card'}:${idx}"${enabled?'':' disabled'} title="${enabled?'':why||''}">
+    <span class="hd"><span class="ct">${TYPEL[def.t]}${def.pos&&def.t!=='react'?'<br>'+(def.pos.length===4?'Anywhere':def.pos.split('').map(c=>({S:'Stand',C:'Clinch',T:'Top',B:'Bottom'}[c])).join('/<wbr>')):''}</span><span class="cost">${cost}</span></span>
     <span class="cn">${def.n}</span><span class="cx">${def.x}</span><span class="cd">${stat}</span>
     <span class="key">${idx+1}</span></button>`;
 }
@@ -112,8 +115,17 @@ function fightHTML(){
   if(reacting){
     const a=G.pending,dm=dispDmg(G.p[a.by],a.def,!!a.gas);
     prompt=`React!<small>Pick a highlighted reaction, or take it.</small>`;
-    threat=`<div class="threat"><b>${short(G,a.by)}</b> goes for <b>${a.def.n}</b>${dm?` (${dm} damage)`:''}. ${a.def.t==='sub'?(G.lock===v?'You are already trapped. This will make you tap out!':'It will lock a hold on you.'):a.def.t==='takedown'?'It will put you on the mat.':''}</div>`;
+    if(a.hidden){
+      const od=G.odds||attackOdds(G,a.by),nm={strike:'Strike',takedown:'Takedown',sub:'Submission',feint:'Feint'};
+      const rows=Object.keys(nm).filter(k=>od[k]>0).sort((x,y)=>od[y]-od[x]).map(k=>`<span>${nm[k]} <b>${Math.round(od[k]*100)}%</b></span>`).join('');
+      prompt=`Read it!<small>Commit a reaction before you see the attack, or take it.</small>`;
+      threat=`<div class="threat"><b>${short(G,a.by)}</b> makes a move${a.follow?' in combination':''} from ${G.pos==='G'?(G.top===a.by?'top position':'the bottom'):POSN[G.pos].toLowerCase()}. A reaction of the wrong type is wasted.${G.lock===v?' You are trapped: a submission now makes you tap.':''}
+        <div class="odds" aria-label="What their deck can throw from here">${rows}</div></div>`;
+    } else threat=`<div class="threat"><b>${short(G,a.by)}</b> goes for <b>${a.def.n}</b>${dm?` (${dm} damage)`:''}. ${a.def.t==='sub'?(G.lock===v?'You are already trapped. This will make you tap out!':'It will lock a hold on you.'):a.def.t==='takedown'?'It will put you on the mat.':''}</div>`;
     actions=`<button class="btn" data-a="take">Take the hit (T)</button>`;
+  } else if(myTurn&&G.chain){
+    prompt=`Combo!<small>Follow up with a highlighted card for 1 less stamina, or end your turn.</small>`;
+    actions=`<button class="btn" data-a="endcombo">End turn (E)</button>`;
   } else if(myTurn){
     const sg=FIGHTERS[me.f].sig,cs=canSig(G,v);
     prompt=`Your turn<small>Play a card, use your signature, or rest.</small>`;
@@ -133,7 +145,7 @@ function fightHTML(){
     if(reacting){ en=opts.includes(idx); why='Not a valid reaction'; }
     else if(myTurn){ const r=canPlay(G,v,CARDS[id]); en=r.ok; why=r.why; }
     else why='Wait for your turn';
-    return cardHTML(me,id,idx,en,reacting&&en,why);
+    return cardHTML(me,id,idx,en,reacting&&en,why,myTurn&&!!G.chain&&en);
   }).join('');
   return `<div class="top"><div class="rnd">Round ${G.round} of 3<small>Turn ${Math.min(G.turn+1,TURNS)} of ${TURNS}</small></div>
       <button class="btn sm" data-a="menu">Quit to menu</button></div>
@@ -283,6 +295,7 @@ function handle(a){
     case 'take': if(canAct()&&G.phase==='react'){ doReact(G,null); tick(); } break;
     case 'rest': if(canAct()&&G.phase==='play'){ rest(G,S.viewer); tick(); } break;
     case 'redraw': if(canAct()&&G.phase==='play'){ redraw(G,S.viewer); tick(); } break;
+    case 'endcombo': if(canAct()&&G.phase==='play'){ endCombo(G,S.viewer); tick(); } break;
     case 'sig': if(canAct()&&G.phase==='play'){ playSig(G,S.viewer); tick(); } break;
     case 'next': if(G&&G.phase==='break'){ nextRound(G); tick(); } break;
     case 'cover': S.viewer=S.pend; S.cover=false; render(); break;
@@ -309,6 +322,7 @@ document.addEventListener('keydown',e=>{
   } else if(key==='r'&&G.phase==='play') handle('rest');
   else if(key==='s'&&G.phase==='play') handle('sig');
   else if(key==='d'&&G.phase==='play') handle('redraw');
+  else if(key==='e'&&G.phase==='play') handle('endcombo');
   else if(key==='t'&&G.phase==='react') handle('take');
 });
 render();

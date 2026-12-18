@@ -42,26 +42,27 @@ const CARDS = {
   omoplata:{n:'Omoplata',t:'sub',c:3,d:4,pos:'B',x:'From the bottom only. Locks the hold, taps if already locked.'},
   closeguard:{n:'Close Guard',t:'move',c:1,d:0,pos:'B',x:'Lock the legs and rest. Recover 2 stamina and gain 1 Momentum.'},
   hipbump:{n:'Hip Bump Sweep',t:'move',c:2,d:2,pos:'B',x:'Explode the hips, reverse position and hit for 2. You take top.'},
-  wind:{n:'Second Wind',t:'cond',c:0,x:'Catch your breath. Recover 4 stamina.'}
+  wind:{n:'Second Wind',t:'cond',c:0,x:'Catch your breath. Recover 4 stamina.'},
+  feint:{n:'Feint',t:'feint',c:1,d:0,pos:'SCTB',x:'Fake an attack. A reaction spent on it is wasted and you gain 1 Momentum. Opens a combo.'}
 };
 for (const k in CARDS) CARDS[k].id = k;
 
 const FIGHTERS = {
-  rafe:{id:'rafe',name:'Rafe Castellan',short:'Rafe',nick:'Lightning',style:'Striker',hp:41,
-    passive:'Strikes costing 2 or less deal +1 damage. Starts with 41 health.',
-    deck:{overhand:1,bodykick:1,teep:1,uppercut:1,plumknee:1,dirtyboxing:1,separate:1,standup:1,upkick:1,guardelbows:1,jab:5,cross:3,lowkick:3,headkick:1,knee:2,elbow:2,clinch:1,single:1,sprawl:2,slip:3,block:2,counter:1,escape:1,scramble:1,wind:1,gnp:1},
+  rafe:{id:'rafe',name:'Rafe Castellan',short:'Rafe',nick:'Lightning',style:'Striker',hp:44,
+    passive:'Strikes costing 2 or less deal +1 damage. Starts with 44 health.',
+    deck:{overhand:1,bodykick:1,teep:1,uppercut:1,plumknee:1,dirtyboxing:1,separate:1,standup:1,upkick:1,guardelbows:1,feint:2,jab:4,cross:3,lowkick:2,headkick:1,knee:2,elbow:2,clinch:1,sprawl:2,slip:2,block:2,counter:1,escape:2,scramble:2,wind:1,gnp:1},
     sig:{n:'Thunderclap Spin',t:'strike',c:4,d:10,pos:'S',react:['slip','counter'],x:'A spinning heel that shakes the arena. Block cannot stop it.'}},
-  bruno:{id:'bruno',name:'Bruno Kowal',short:'Bruno',nick:'The Bear',style:'Wrestler',hp:48,
-    passive:'Takedowns cost 1 less and deal +2. Ground & Pound deals +2. Starts with 48 health.',
-    deck:{anklepick:1,trip:1,dirtyboxing:1,plumknee:1,hammerfist:1,groundelbow:2,mount:1,kimura:1,hipbump:1,standup:1,double:3,single:3,hiptoss:3,clinch:2,gnp:4,jab:1,rnc:2,armbar:1,sprawl:3,block:2,escape:3,scramble:1,wind:1},
+  bruno:{id:'bruno',name:'Bruno Kowal',short:'Bruno',nick:'The Bear',style:'Wrestler',hp:46,
+    passive:'Takedowns cost 1 less and deal +2. Ground & Pound deals +2. Starts with 46 health.',
+    deck:{anklepick:1,trip:1,dirtyboxing:1,plumknee:1,hammerfist:1,groundelbow:2,mount:1,kimura:1,hipbump:1,standup:1,feint:2,double:3,single:3,hiptoss:2,clinch:2,gnp:3,jab:1,rnc:2,armbar:1,sprawl:3,block:2,escape:3,scramble:1,wind:1},
     sig:{n:'Avalanche Suplex',t:'takedown',c:3,d:10,pos:'SC',react:[],x:'Lifts the opponent clean over his head. Cannot be sprawled.'}},
-  mika:{id:'mika',name:'Mika Aoyama',short:'Mika',nick:'Silk',style:'Grappler',hp:36,
+  mika:{id:'mika',name:'Mika Aoyama',short:'Mika',nick:'Silk',style:'Grappler',hp:35,
     passive:'Submissions cost 1 less.',
-    deck:{pullguard:1,trip:1,separate:1,kimura:1,omoplata:1,closeguard:1,hipbump:1,guardelbows:1,upkick:1,mount:1,single:3,double:1,clinch:2,hiptoss:1,guillo:1,armbar:1,rnc:1,triangle:1,sweep:2,scramble:2,gnp:2,jab:3,cross:3,escape:3,sprawl:2,block:2},
+    deck:{pullguard:1,trip:1,separate:1,kimura:1,omoplata:1,closeguard:1,hipbump:1,guardelbows:1,upkick:1,mount:1,single:3,double:1,clinch:2,hiptoss:1,guillo:1,armbar:1,rnc:1,triangle:1,sweep:2,scramble:2,feint:2,gnp:2,jab:2,cross:2,escape:3,sprawl:2,block:2},
     sig:{n:'Python Coil',t:'sub',c:3,d:5,pos:'TB',react:[],x:'Wraps up everything at once. Cannot be escaped on contact.'}},
-  cass:{id:'cass',name:'Cass Boone',short:'Cass',nick:'Ironjaw',style:'Balanced',hp:36,
+  cass:{id:'cass',name:'Cass Boone',short:'Cass',nick:'Ironjaw',style:'Balanced',hp:39,
     passive:'Stamina maxes at 11. Gains +1 Momentum each round.',
-    deck:{overhand:1,teep:1,bodykick:1,trip:1,uppercut:1,hammerfist:1,groundelbow:1,omoplata:1,hipbump:1,separate:1,jab:2,cross:2,lowkick:1,knee:2,elbow:1,clinch:2,single:2,double:1,hiptoss:1,gnp:2,rnc:1,armbar:1,guillo:1,triangle:1,scramble:1,sweep:1,block:2,slip:1,sprawl:2,escape:1,counter:1,wind:1},
+    deck:{overhand:1,teep:1,bodykick:1,trip:1,uppercut:1,hammerfist:1,groundelbow:1,omoplata:1,hipbump:1,separate:1,feint:2,jab:1,cross:2,lowkick:1,knee:1,elbow:1,clinch:2,single:2,double:1,hiptoss:1,gnp:2,rnc:1,armbar:1,guillo:1,triangle:1,scramble:1,sweep:1,block:2,slip:1,sprawl:2,escape:1,counter:1,wind:1},
     sig:{n:'Ironjaw Hurricane',t:'strike',c:4,d:11,pos:'SC',react:[],x:'A storm of strikes that nothing can stop.'}}
 };
 for (const k in FIGHTERS) FIGHTERS[k].sig.id = 'sig';
@@ -90,6 +91,20 @@ function post(G){
 const say=(G,m)=>{ G.log.push(m); if (G.log.length>60) G.log.shift(); };
 const gain=(p,n)=>{ p.mo=Math.min(5,p.mo+n); };
 function ppos(G,i){ return G.pos==='G' ? (G.top===i?'T':'B') : G.pos; }
+const CHAIN={strike:['strike','takedown'],takedown:['strike'],feint:['strike','takedown','sub'],move:['strike','takedown','sub']};
+const ATTACK=['strike','takedown','sub','feint'];
+function costIn(G,i,def){ return Math.max(0,costOf(G.p[i],def)-(G.chain&&G.active===i&&def.t!=='react'?1:0)); }
+function attackOdds(G,i){
+  const f=FIGHTERS[G.p[i].f],pp=ppos(G,i),w={strike:0,takedown:0,sub:0,feint:0};
+  for (const [id,n] of Object.entries(f.deck)){
+    const c=CARDS[id]; if (!ATTACK.includes(c.t)||!c.pos.includes(pp)) continue;
+    if (G.lock===i&&(c.t==='takedown'||c.t==='sub')) continue;
+    w[c.t]+=n;
+  }
+  const tot=w.strike+w.takedown+w.sub+w.feint||1;
+  for (const k in w) w[k]/=tot;
+  return w;
+}
 function costOf(p,def){
   let c=def.c;
   if (p.f==='bruno' && def.t==='takedown') c--;
@@ -99,7 +114,7 @@ function costOf(p,def){
 
 function newFight(a,b){
   const G={round:1,turn:0,start:0,active:0,pos:'S',top:null,lock:null,phase:'play',pending:null,over:false,result:null,
-    log:[],cards:[],rd:{dmg:[0,0],ctrl:[0,0]},p:[mkPlayer(a),mkPlayer(b)],fx:[false,false],evs:[],seq:0,lockId:null,endE:false};
+    log:[],cards:[],rd:{dmg:[0,0],ctrl:[0,0]},p:[mkPlayer(a),mkPlayer(b)],fx:[false,false],evs:[],seq:0,lockId:null,endE:false,chain:null};
   G.p.forEach(p=>{ drawTo(p,HAND); if (p.f==='cass') gain(p,1); });
   emit(G,{k:'round',snap:snapOf(G)});
   say(G,'Round 1. Fight!');
@@ -138,6 +153,7 @@ function finish(G,winner,method,detail){
 function canSig(G,i){
   const p=G.p[i],sg=FIGHTERS[p.f].sig;
   if (G.over||G.phase!=='play'||G.active!==i) return {ok:false,why:'Not your turn'};
+  if (G.chain) return {ok:false,why:'Not as a combo follow-up'};
   if (!p.sig) return {ok:false,why:'Already used this round'};
   if (p.mo<3) return {ok:false,why:'Needs 3 Momentum'};
   const c=costOf(p,sg);
@@ -150,7 +166,11 @@ function canSig(G,i){
 function canPlay(G,i,def){
   const p=G.p[i];
   if (G.over||G.phase!=='play'||G.active!==i) return {ok:false,why:'Not your turn'};
-  const cost=costOf(p,def);
+  const cost=costIn(G,i,def);
+  if (G.chain){
+    if (!(CHAIN[G.chain.t]||[]).includes(def.t)) return {ok:false,why:'Does not follow '+CARDS[G.chain.id].n};
+    if (def.id===G.chain.id) return {ok:false,why:'Combo needs a different card'};
+  }
   if (def.t==='react'){
     if (def.id!=='escape'||G.lock!==i) return {ok:false,why:'Reaction: play it when attacked'};
     return p.st>=cost?{ok:true}:{ok:false,why:'Need '+cost+' stamina'};
@@ -166,10 +186,10 @@ function playCard(G,i,idx){
   if (id==null) return false;
   const def=CARDS[id];
   if (!canPlay(G,i,def).ok) return false;
-  const gas=p.st<=1;
-  p.st-=costOf(p,def); p.hand.splice(idx,1); p.disc.push(id);
-  G.fx=[false,false];
-  dispatch(G,{by:i,def,sig:false,gas});
+  const gas=p.st<=1,follow=!!G.chain;
+  p.st-=costIn(G,i,def); p.hand.splice(idx,1); p.disc.push(id);
+  G.fx=[false,false]; G.chain=null;
+  dispatch(G,{by:i,def,sig:false,gas,follow});
   post(G);
   return true;
 }
@@ -188,6 +208,7 @@ function playSig(G,i){
 function canRedraw(G,i){
   const p=G.p[i],cost=p.redraws+1;
   if (G.over||G.phase!=='play'||G.active!==i) return {ok:false,cost,why:'Not your turn'};
+  if (G.chain) return {ok:false,cost,why:'Finish or end your combo first'};
   if (p.hand.some(id=>canPlay(G,i,CARDS[id]).ok)) return {ok:false,cost,why:'You still have a playable card'};
   if (p.st<cost) return {ok:false,cost,why:'Need '+cost+' stamina'};
   return {ok:true,cost};
@@ -205,8 +226,15 @@ function redraw(G,i){
   return true;
 }
 
+function endCombo(G,i){
+  if (G.over||G.phase!=='play'||G.active!==i||!G.chain) return false;
+  G.chain=null; say(G,short(G,i)+' resets.');
+  endTurn(G); post(G);
+  return true;
+}
+
 function rest(G,i){
-  if (G.over||G.phase!=='play'||G.active!==i) return false;
+  if (G.over||G.phase!=='play'||G.active!==i||G.chain) return false;
   const p=G.p[i];
   G.fx=[false,false];
   p.st=Math.min(p.maxst,p.st+3);
@@ -226,8 +254,11 @@ function reactOptions(G,d,act){
   const p=G.p[d],out=[];
   p.hand.forEach((id,idx)=>{
     const c=CARDS[id];
-    if (c.t!=='react'||c.rx!==act.def.t) return;
-    if (act.def.react && !act.def.react.includes(id)) return;
+    if (c.t!=='react') return;
+    if (!act.hidden){
+      if (c.rx!==act.def.t) return;
+      if (act.def.react && !act.def.react.includes(id)) return;
+    }
     if (p.st<c.c) return;
     out.push(idx);
   });
@@ -236,23 +267,28 @@ function reactOptions(G,d,act){
 
 function dispatch(G,act){
   const def=act.def,d=1-act.by;
-  if (!act.sig) say(G,short(G,act.by)+' goes for '+def.n+'.');
-  emit(G,{k:'act',by:act.by,id:def.id,t:def.t,sig:!!act.sig,f:G.p[act.by].f,snap:snapOf(G)});
-  if (def.t==='strike'||def.t==='takedown'||def.t==='sub'){
-    if (reactOptions(G,d,act).length){ G.phase='react'; G.pending=act; return; }
+  act.hidden=!act.sig&&ATTACK.includes(def.t);
+  emit(G,{k:'act',by:act.by,id:def.id,t:def.t,sig:!!act.sig,hidden:act.hidden,f:G.p[act.by].f,snap:snapOf(G)});
+  if (act.sig||act.hidden){
+    if (reactOptions(G,d,act).length){
+      if (act.hidden) say(G,short(G,act.by)+' makes a move'+(act.follow?' in combination':'')+'.');
+      G.phase='react'; G.pending=act; G.odds=act.hidden?attackOdds(G,act.by):null; return;
+    }
   }
+  if (!act.sig) say(G,short(G,act.by)+(act.follow?' follows up with ':' goes for ')+def.n+'.');
   resolve(G,act,null);
 }
 
 function doReact(G,idx){
   if (G.phase!=='react') return false;
-  const act=G.pending,d=1-act.by,p=G.p[d];
+  const act=G.pending,d=1-act.by,p=G.p[d],def=act.def;
   let rid=null;
   if (idx!=null){
     if (!reactOptions(G,d,act).includes(idx)) return false;
     rid=p.hand[idx]; p.st-=CARDS[rid].c; p.hand.splice(idx,1); p.disc.push(rid);
   }
-  G.pending=null; G.phase='play';
+  G.pending=null; G.phase='play'; G.odds=null;
+  if (act.hidden) say(G,short(G,act.by)+(act.follow?' follows up with ':' throws ')+def.n+'.');
   resolve(G,act,rid);
   post(G);
   return true;
@@ -262,7 +298,15 @@ function resolve(G,act,rid){
   const i=act.by,o=1-i,p=G.p[i],q=G.p[o],def=act.def,A=short(G,i),B=short(G,o);
   let dmg=def.d||0,stopped=false,out='land';
   const fin=()=>emit(G,{k:'res',by:i,id:def.id,t:def.t,sig:!!act.sig,f:p.f,out:out,dmg:dmg,snap:snapOf(G)});
-  if (rid) emit(G,{k:'rx',by:o,id:rid});
+  if (rid){
+    const rc=CARDS[rid],ok=def.t!=='feint'&&rc.rx===def.t&&!(def.react&&!def.react.includes(rid));
+    emit(G,{k:'rx',by:o,id:rid,miss:!ok});
+    if (!ok){
+      if (def.t==='feint'){ out='feint'; gain(p,1); say(G,B+' bites on the feint. '+rc.n+' is wasted and '+A+' gains 1 Momentum.'); }
+      else { out='misread'; say(G,B+' reads it wrong. '+rc.n+' is wasted.'); }
+      rid=null;
+    }
+  } else if (def.t==='feint') say(G,B+' does not bite.');
   if (dmg>0&&def.t==='strike'&&p.f==='rafe'&&def.c<=2) dmg+=1;
   if (def.id==='gnp'&&p.f==='bruno') dmg+=2;
   if (def.t==='takedown'&&p.f==='bruno') dmg+=2;
@@ -309,6 +353,7 @@ function resolve(G,act,rid){
           if (!G.over){ G.top=i; G.lock=null; gain(p,1); }
         }
         break;
+      case 'feint': break;
       case 'cond':
         p.st=Math.min(p.maxst,p.st+4); say(G,A+' recovers 4 stamina.');
         break;
@@ -318,7 +363,14 @@ function resolve(G,act,rid){
     }
   }
   fin();
-  if (!G.over) endTurn(G);
+  if (G.over) return;
+  const clean=out==='land'||out==='misread'||out==='feint';
+  if (!act.follow&&!act.sig&&clean&&CHAIN[def.t]&&def.id!=='closeguard'){
+    G.chain={t:def.t,id:def.id};
+    if (G.p[i].hand.some(id=>canPlay(G,i,CARDS[id]).ok)){ say(G,A+' can follow up.'); return; }
+    G.chain=null;
+  }
+  endTurn(G);
 }
 
 function endTurn(G){
@@ -336,7 +388,7 @@ function endRound(G){
   if (s[0]>s[1]) pts=[10,s[0]-s[1]>=10?8:9];
   else if (s[1]>s[0]) pts=[s[1]-s[0]>=10?8:9,10];
   G.cards.push({s,pts,dmg:rd.dmg.slice(),ctrl:rd.ctrl.slice()});
-  G.lock=null; G.lockId=null;
+  G.lock=null; G.lockId=null; G.chain=null;
   say(G,'End of round '+G.round+': '+pts[0]+'-'+pts[1]+'.');
   G.pending=null;
   if (G.round>=ROUNDS){
@@ -352,7 +404,7 @@ function endRound(G){
 function nextRound(G){
   if (G.phase!=='break') return false;
   G.round++; G.rd={dmg:[0,0],ctrl:[0,0]};
-  G.pos='S'; G.top=null; G.lock=null; G.pending=null; G.turn=0;
+  G.pos='S'; G.top=null; G.lock=null; G.pending=null; G.turn=0; G.chain=null;
   G.start=G.round%2===1?0:1; G.active=G.start;
   G.p.forEach(p=>{ p.hp=Math.min(p.max,p.hp+3); p.st=Math.min(p.maxst,p.st+4); p.sig=true; p.redraws=0; if (p.f==='cass') gain(p,1); });
   emit(G,{k:'round',snap:snapOf(G)});
@@ -364,7 +416,7 @@ function nextRound(G){
 
 /* ===== COMPUTER OPPONENT ===== */
 function cardScore(G,i,id,def,pp,locked,oppLocked){
-  const p=G.p[i],cost=costOf(p,def);
+  const p=G.p[i],cost=costIn(G,i,def);
   let s=0;
   switch (def.t){
     case 'strike': s=def.d*1.6+(p.f==='rafe'&&def.c<=2?1.6:0)+(id==='gnp'&&p.f==='bruno'?3.2:0)+(pp==='T'?2:0)+(def.dr||0)*1.2+(def.mo||0)*1.5; break;
@@ -382,6 +434,9 @@ function cardScore(G,i,id,def,pp,locked,oppLocked){
       break;
     case 'react': s=locked?22:-9; break;
     case 'cond': s=p.st<=3?10:(p.st<=5?3:-4); break;
+    case 'feint': {
+      const fol=p.hand.some(x=>{const c=CARDS[x];return (c.t==='strike'||c.t==='takedown'||c.t==='sub')&&c.pos.includes(pp)&&costOf(p,c)-1<=p.st-cost;});
+      s=fol?9:1; break; }
   }
   if (locked&&!(id==='escape'||id==='scramble'||id==='sweep')) s*=0.35;
   s-=cost*0.7; if (p.st-cost<1) s-=3;
@@ -395,6 +450,7 @@ function aiAct(G,i){
     if (!canPlay(G,i,def).ok) return;
     opts.push({k:'card',idx,s:cardScore(G,i,id,def,pp,locked,oppLocked)});
   });
+  if (G.chain){ opts.push({k:'end',s:3+(p.st<=3?5:0)+Math.random()*2}); opts.sort((a,b)=>b.s-a.s); return opts[0]; }
   const sg=FIGHTERS[p.f].sig;
   if (canSig(G,i).ok) opts.push({k:'sig',s:sg.d*1.4+9+Math.random()*3-costOf(p,sg)*0.5+(oppLocked&&sg.t==='sub'?100:0)});
   const rd=canRedraw(G,i);
@@ -404,9 +460,30 @@ function aiAct(G,i){
   return opts[0];
 }
 
+function aiReactBlind(G,d,act,opts){
+  const p=G.p[d],a=G.p[act.by],locked=G.lock===d,P=Object.assign({},G.odds||attackOdds(G,act.by));
+  if (locked&&P.sub>0){ P.sub*=4; const t=P.strike+P.takedown+P.sub+P.feint; for (const k in P) P[k]/=t; }
+  const avg=t=>{let s=0,n=0;for(const [id,k] of Object.entries(FIGHTERS[a.f].deck)){const c=CARDS[id];if(c.t===t&&c.pos.includes(ppos(G,act.by))){s+=(c.d||0)*k;n+=k;}}return n?s/n:0;};
+  const sd=avg('strike')+(a.f==='rafe'?1:0),td=avg('takedown')+(a.f==='bruno'?2:0);
+  let best=null,bs=1.2;
+  for (const idx of opts){
+    const id=p.hand[idx],c=CARDS[id];
+    let v=0;
+    if (id==='block') v=P.strike*Math.min(4,sd)*1.1;
+    else if (id==='slip') v=P.strike*(sd*1.2+1.5);
+    else if (id==='counter') v=P.strike*(sd*1.2+5);
+    else if (id==='sprawl') v=P.takedown*(9+td/2+2);
+    else if (id==='escape') v=P.sub*(locked?60:14);
+    v-=P.feint*1.5+c.c*0.9; v+=Math.random()*1.5;
+    if (v>bs){ bs=v; best=idx; }
+  }
+  return best;
+}
+
 function aiReact(G,d){
   const act=G.pending,def=act.def,p=G.p[d],opts=reactOptions(G,d,act);
   if (!opts.length) return null;
+  if (act.hidden) return aiReactBlind(G,d,act,opts);
   let base=def.d||0;
   if (def.t==='strike'&&G.p[act.by].f==='rafe'&&def.c<=2) base+=1;
   const threat=def.t==='sub'?(G.lock===d?100:14):def.t==='takedown'?9+base/2:base;
@@ -433,8 +510,9 @@ function aiStep(G,d){
     if (a.k==='sig') ok=playSig(G,d);
     else if (a.k==='card') ok=playCard(G,d,a.idx);
     else if (a.k==='redraw') ok=redraw(G,d);
+    else if (a.k==='end') ok=endCombo(G,d);
   }
-  if (!ok&&!G.over){ if (G.phase==='react') doReact(G,null); else rest(G,d); }
+  if (!ok&&!G.over){ if (G.phase==='react') doReact(G,null); else if (G.chain) endCombo(G,d); else rest(G,d); }
 }
 
 function simulate(a,b){

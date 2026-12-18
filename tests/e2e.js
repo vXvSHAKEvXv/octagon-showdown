@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
   await pg.goto('file://'+require('path').resolve(__dirname,'..','index.html'));return pg;};
  // play loop helper
  const play=async(pg,max=900,shots)=>{
-  let n=0,sawBreak=0,sawReact=0;
+  let n=0,sawBreak=0,sawReact=0,sawCombo=0;
   for(;n<max;n++){
    if(await pg.locator('.ov:not(.cover) [data-a=rematch],.ov:not(.cover) [data-a=continue]').count())break;
    if(await pg.locator('[data-a=next]').count()){sawBreak++;if(shots&&sawBreak===1)await pg.screenshot({path:shots+'_break.png'});await pg.click('[data-a=next]');continue;}
@@ -22,9 +22,10 @@ const {chromium}=require('playwright');
    const c=await cards.count();
    if(c&&await pg.locator('[data-a=rest]').count()){ if(shots&&n===6)await pg.screenshot({path:shots+'_mid.png'}); await cards.nth(Math.floor(Math.random()*c)).click();continue;}
    if(await pg.locator('[data-a=rest]').count()){await pg.click('[data-a=rest]');continue;}
+   if(await pg.locator('[data-a=endcombo]').count()){ sawCombo++; const cc=await cards.count(); if(cc&&Math.random()<.6) await cards.nth(Math.floor(Math.random()*cc)).click(); else await pg.click('[data-a=endcombo]'); continue;}
    await pg.waitForTimeout(15);
   }
-  return {n,sawBreak,sawReact};
+  return {n,sawBreak,sawReact,sawCombo};
  };
  // menu + pick screenshots
  let pg=await mk('light');

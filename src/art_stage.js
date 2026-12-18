@@ -51,7 +51,8 @@ const Stage=(function(){
     armbar:{w:{a:44,hn:R('hn',0,0)},h:{a:48,hn:R('hn',0,0),hf:R('hf',0,2),fn:R('neck',0,-2),ff:R('neck',-6,-8)}},
     kimura:{w:{a:46,hn:R('hn',0,0)},h:{a:52,hn:R('hn',0,0),hf:R('hf',0,2)}},
     triangle:{w:{fn:R('head',0,10)},h:{fn:R('head',0,8),ff:R('neck',-6,-4),hn:R('head',-2,-6)}},
-    omoplata:{w:{fn:R('neck',0,-8)},h:{fn:R('neck',0,-2),ff:R('neck',-6,-8),hn:R('hn',0,0)}}
+    omoplata:{w:{fn:R('neck',0,-8)},h:{fn:R('neck',0,-2),ff:R('neck',-6,-8),hn:R('hn',0,0)}},
+    feint:{dist:56,w:{a:16,b:14,dy:4,hn:[16,-40]},h:{a:-4,b:2,hn:[24,-52],hf:[12,-50]}}
   };
   const LABEL={block:'BLOCK',slip:'SLIP',counter:'COUNTER',sprawl:'SPRAWL',escape:'ESCAPE'};
 
@@ -221,9 +222,14 @@ const Stage=(function(){
   }
   function resultPart(ex,off){
     const a=ex.act,r=ex.res,att=a.by,def=1-att,segs=[],fx=[];let len=380;
-    const id=a.sig?'sig_'+a.f:a.id,out=r.out;
+    const id=a.sig?'sig_'+a.f:a.id;let out=r.out;
     const pt=PT[id]||['head',0,0];
     const lab=txt=>fx.push({k:'float',i:def,txt:txt,col:'#fff',dy:-6});
+    if(out==='misread'){ fx.push({k:'float',i:def,txt:'MISREAD',col:'#ffd166',dy:-6}); out='land'; }
+    if(a.t==='feint'){
+      if(out==='feint'){ fx.push({k:'float',i:def,txt:'FEINT!',col:'#ffd166',dy:-6}); segs.push(D(off,300,{x:{dx:-8},a:-14,b:-10},22)); len=420; }
+      return {segs:segs,len:len,fx:fx};
+    }
     const gd=a.snap&&a.snap.pos==='G',dTop=gd&&a.snap.top===def;
     if(gd&&(a.t==='strike'||a.t==='sub')){
       if(out==='land'&&a.t==='strike'){
@@ -365,9 +371,11 @@ const Stage=(function(){
 
   /* ---------- main step ---------- */
   function step(dt){
-    st.fast=queue.length>=2;
-    st.t+=dt*(queue.length>=3?2.2:queue.length>=1?1.5:1);
-    if(!cur&&queue.length){
+    const wait=!cur&&queue.length&&queue[0].act&&queue[0].act.hidden&&!queue[0].res;
+    const ql=wait?0:queue.length;
+    st.fast=ql>=2;
+    st.t+=dt*(ql>=3?2.2:ql>=1?1.5:1);
+    if(!cur&&queue.length&&!wait){
       const q=queue.shift();
       if(q.solo){ soloStart(q.solo); if(q.dmg&&cur) for(const d of q.dmg) cur.fxd.push({t:120,f:{k:'float',i:d.who,txt:'-'+d.amt,col:'#ff6b6b',dy:-24,dx:30,big:1},done:false}); } else startEx(q);
     }
